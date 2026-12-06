@@ -50,7 +50,7 @@
   :stacking "overlay"
   :exclusive false
   :focusable false
-  (clockcard))
+  (box :class "ontop" (clockcard)))
 
 (deflisten sys :initial "{\"n\":0,\"avg\":0,\"cores\":[],\"ram\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0},\"swap\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0}}"
   `~/.config/eww/scripts/sysmon.sh`)
@@ -96,7 +96,7 @@
   :stacking "overlay"
   :exclusive false
   :focusable false
-  (syscard))
+  (box :class "ontop" (syscard)))
 
 (deflisten net :initial "{\"down\":{\"v\":\"0\",\"u\":\"B/s\",\"pct\":0},\"up\":{\"v\":\"0\",\"u\":\"B/s\",\"pct\":0},\"rx\":\"0 KiB\",\"tx\":\"0 KiB\"}"
   `~/.config/eww/scripts/netmon.sh`)
@@ -138,4 +138,4 @@
   :stacking "overlay"
   :exclusive false
   :focusable false
-  (netcard))
+  (box :class "ontop" (netcard)))
