@@ -53,6 +53,10 @@
 -- i | <Alt-K>     | Move up in insert mode
 -- i | <Alt-L>     | Move right in insert mode
 -- i | <Tab>       | Jump past closing brace/quote if possible
+-- i,s | <C-J>     | LuaSnip: expand snippet or jump to next node
+-- i,s | <C-K>     | LuaSnip: jump to previous node
+-- i,s | <C-L>     | LuaSnip: cycle choice node
+-- n | <localleader>l* | VimTeX mappings in tex buffers (\ll compile, \lv view, \le errors, \lt TOC, \li info)
 -- n | <leader>=   | Jump to specific window (nvim-window)
 -- n | <F12>       | Toggle breakpoint (DAP)
 -- n | <F11>       | Continue debugging (DAP)
@@ -200,6 +204,17 @@ require("lazy").setup({
     },
     {
       'hrsh7th/nvim-cmp',
+    },
+    {
+      "L3MON4D3/LuaSnip",
+      -- follow latest release of the v2 series.
+      version = "v2.*",
+      -- optional: jsregexp enables regex triggers (trigEngine = "ecma")
+      -- and LSP snippet transformations.
+      build = "make install_jsregexp",
+    },
+    {
+      'saadparwaiz1/cmp_luasnip',
     },
     {
       "lukas-reineke/indent-blankline.nvim",
@@ -1422,6 +1437,14 @@ vim.lsp.enable('jdtls')
 vim.lsp.enable('bashls')
 
 
+-- texlab: LaTeX language server (needs the `texlab` binary on PATH).
+-- nvim-lspconfig ships the defaults (cmd, filetypes tex/plaintex/bib,
+-- root_markers, and the :LspTexlab* commands). Its default
+-- texlab.build.onSave is already false, so VimTeX (\ll) stays the only
+-- thing that compiles.
+vim.lsp.enable('texlab')
+
+
 vim.lsp.config('fish_lsp',
 {
   cmd = { "fish-lsp", "start" },
@@ -1670,6 +1693,7 @@ cmp.setup({
   sources = cmp.config.sources({
     { name = 'lazydev', group_index = 0 }, -- skip loading LuaLS completions
     { name = 'nvim_lsp' },
+    { name = 'luasnip' },
     {
       name = 'path',
       option = {
@@ -1784,6 +1808,50 @@ require('lspconfig').clangd.setup {
     end, { "i", "s" }),
   }
 })--]]
+
+
+
+
+
+-- luasnip ----------------------------
+-- Snippet engine for hand-written snippets (mainly LaTeX math).
+-- LSP snippets (clangd, rust-analyzer, texlab) still go through the native
+-- vim.snippet.expand configured in nvim-cmp above, so the <Tab> handling
+-- is unchanged. LuaSnip snippets show up in nvim-cmp via the `luasnip`
+-- source, which expands them itself.
+local ls = require("luasnip")
+
+ls.setup({
+  -- autosnippets are off by default; they are what makes fast math input work.
+  enable_autosnippets = true,
+  -- update function/dynamic nodes while typing (upstream default: InsertLeave).
+  update_events = "TextChanged,TextChangedI",
+})
+
+-- Loads <config>/luasnippets/<filetype>.lua (the Lua loader searches
+-- 'runtimepath' for a directory named "luasnippets"), e.g.
+-- ~/.config/nvim/luasnippets/tex.lua
+require("luasnip.loaders.from_lua").lazy_load()
+
+-- Dedicated keys instead of <Tab>: Tab is already used by nvim-cmp
+-- (select next item) and by the tab-out / native snippet jump handler.
+vim.keymap.set({ "i", "s" }, "<C-j>", function()
+  if ls.expand_or_locally_jumpable() then
+    ls.expand_or_jump()
+  end
+end, { silent = true, desc = "LuaSnip: expand or jump forward" })
+
+vim.keymap.set({ "i", "s" }, "<C-k>", function()
+  if ls.locally_jumpable(-1) then
+    ls.jump(-1)
+  end
+end, { silent = true, desc = "LuaSnip: jump backward" })
+
+vim.keymap.set({ "i", "s" }, "<C-l>", function()
+  if ls.choice_active() then
+    ls.change_choice(1)
+  end
+end, { silent = true, desc = "LuaSnip: next choice" })
 
 
 
