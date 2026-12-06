@@ -96,3 +96,17 @@ window { background-color: transparent; }
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
+
+.logo {
+  padding: 0;
+  min-width: 140px;
+  min-height: 110px;
+}
+.os-glyph {
+  font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 80px;
+  color: #8b8fea;
+  /* optical centering: positive margin on one side pushes the glyph away from it */
+  margin-right: 29px;    /* shifts glyph left  (~14 px) */
+  margin-bottom: 15px;   /* shifts glyph up    (~7 px)  */
+}

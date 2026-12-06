@@ -113,7 +113,6 @@ hl.window_rule({
     size = { 720, 480 },
 })
 
-
 -- rofi animation
 hl.animation({
     leaf = "layers",
@@ -405,5 +404,5 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("hyprpm reload")
     hl.exec_cmd('ibus-ui-gtk3 --enable-wayland-im --exec-daemon --daemon-args "--xim --panel disable"')
     hl.exec_cmd('ibus start')
-    hl.exec_cmd('eww open-many glassclock sysmon netmon')
+    hl.exec_cmd('eww open-many glassclock sysmon netmon oslogo')
 end)

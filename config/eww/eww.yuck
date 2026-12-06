@@ -139,3 +139,25 @@
   :exclusive false
   :focusable false
   (box :class "ontop" (netcard)))
+
+(defpoll oslogo :interval "24h" `~/.config/eww/scripts/oslogo.sh`)
+
+(defwidget logocard []
+  (box :class "card logo" :halign "center" :valign "center"
+    (label :class "os-glyph" :text oslogo :halign "center" :valign "center")))
+
+(defwindow oslogo
+  :monitor 0
+  :geometry (geometry :x "80px" :y "60px" :anchor "top left")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  (logocard))
+
+(defwindow oslogo-top
+  :monitor 0
+  :geometry (geometry :x "80px" :y "60px" :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "ontop" (logocard)))
