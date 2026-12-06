@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cd ~/Media/Games/Stardew.Valley
+WINEDLLOVERRIDES="winhttp=n,b" WINEPREFIX=~/.wine wine "Stardew Valley.exe"
