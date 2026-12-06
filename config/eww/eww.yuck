@@ -148,7 +148,7 @@
 
 (defwindow oslogo
   :monitor 0
-  :geometry (geometry :x "80px" :y "60px" :anchor "top left")
+  :geometry (geometry :x "40px" :y "40px" :anchor "top left")
   :stacking "bottom"
   :exclusive false
   :focusable false
