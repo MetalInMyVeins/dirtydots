@@ -1,0 +1,108 @@
+(defpoll clock :interval "1s"
+  :initial "{\"hm\":\"\",\"ap\":\"\",\"ss\":\"\"}"
+  `date '+{"hm":"%-I:%M","ap":"%p","ss":"%S"}'`)
+(defpoll weekday  :interval "60s" `date +%A`)
+(defpoll fulldate :interval "60s" `date "+%d %B %Y"`)
+
+(deflisten weather :initial "{\"ok\":\"no\",\"forecast\":[]}"
+  `~/.config/eww/scripts/weather.sh`)
+
+(defwidget slot [h icon temp]
+  (box :class "slot" :orientation "v" :space-evenly false :spacing 2
+    (label :class "slot-h" :text h)
+    (label :class "slot-i" :text icon)
+    (label :class "slot-t" :text temp)))
+
+(defwindow glassclock
+  :monitor 0
+  :geometry (geometry :x "40px" :y "60px" :width "540px" :anchor "top right")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  (box :class "card" :orientation "v" :space-evenly false :spacing 16
+    (box :orientation "h" :space-evenly false :spacing 26
+      (box :class "info" :orientation "v" :space-evenly false :spacing 4 :valign "center"
+        (label :class "caption" :text "TODAY" :halign "start")
+        (label :class "weekday" :text weekday :halign "start")
+        (label :class "date" :text fulldate :halign "start"))
+      (box :class "divider")
+      (box :class "clock" :orientation "h" :space-evenly false :spacing 6 :valign "center"
+        (label :class "time" :text {clock.hm})
+        (box :class "stamp" :orientation "v" :space-evenly false :valign "end"
+          (label :class "ampm" :text {clock.ap} :halign "start")
+          (label :class "seconds" :text {clock.ss} :halign "start"))))
+    (box :class "weather" :orientation "v" :space-evenly false :spacing 14
+         :visible {weather.ok == "yes"}
+      (box :orientation "h" :space-evenly false :spacing 30
+        (box :orientation "v" :space-evenly false :spacing 2 :valign "center"
+          (label :class "now-temp" :text "${weather.icon} ${weather.temp}°" :halign "start")
+          (label :class "sub" :text "${weather.desc} · ${weather.loc}" :halign "start"))
+        (box :orientation "h" :space-evenly false :spacing 18 :hexpand true :halign "end"
+          (for f in {weather.forecast}
+            (slot :h {f.h} :icon {f.icon} :temp {f.t})))))))
+
+(deflisten sys :initial "{\"n\":0,\"avg\":0,\"cores\":[],\"ram\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0},\"swap\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0}}"
+  `~/.config/eww/scripts/sysmon.sh`)
+
+(defwidget memcol [name used total pct valcls barcls]
+  (box :orientation "v" :space-evenly false :spacing 3 :hexpand true
+    (label :class valcls :text "${used} GiB" :halign "start")
+    (label :class "sub" :text "${name} · of ${total} GiB · ${pct}%" :halign "start")
+    (progress :class barcls :value pct :orientation "h")))
+
+(defwindow sysmon
+  :monitor 0
+  :geometry (geometry :x "40px" :y "40px" :width "470px" :anchor "bottom left")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  (box :class "card compact" :orientation "v" :space-evenly false :spacing 14
+    (box :orientation "h" :space-evenly false :spacing 22
+      (box :class "info" :orientation "v" :space-evenly false :spacing 4 :valign "center"
+        (label :class "caption" :text "CPU" :halign "start")
+        (label :class "bigval" :text "${sys.avg}%" :halign "start")
+        (label :class "date" :text "${sys.n} cores" :halign "start"))
+      (box :class "divider")
+      (box :orientation "h" :space-evenly false :spacing 6 :hexpand true :halign "end" :valign "center"
+        (for c in {sys.cores}
+          (box :orientation "v" :space-evenly false :spacing 3
+            (label :class "core-pct" :text "${c.v}%")
+            (progress :class {c.v > 80 ? "core-hot" : c.v > 50 ? "core-warm" : "core-cool"}
+                      :value {c.v} :orientation "v" :flipped true :halign "center")
+            (label :class "core-idx" :text {c.i})))))
+    (box :orientation "h" :space-evenly false :spacing 26
+      (memcol :name "RAM" :used {sys.ram.used} :total {sys.ram.total} :pct {sys.ram.pct}
+              :valcls "mem-ram-val" :barcls "mem-bar mem-ram")
+      (memcol :name "SWAP" :used {sys.swap.used} :total {sys.swap.total} :pct {sys.swap.pct}
+              :valcls "mem-swap-val" :barcls "mem-bar mem-swap"))))
+
+(deflisten net :initial "{\"down\":{\"v\":\"0\",\"u\":\"B/s\",\"pct\":0},\"up\":{\"v\":\"0\",\"u\":\"B/s\",\"pct\":0},\"rx\":\"0 KiB\",\"tx\":\"0 KiB\"}"
+  `~/.config/eww/scripts/netmon.sh`)
+
+(defwidget speedcol [title v u valcls]
+  (box :orientation "v" :space-evenly false :spacing 4 :hexpand true :valign "center"
+    (label :class "caption" :text title :halign "start")
+    (box :orientation "h" :space-evenly false :spacing 5
+      (label :class valcls :text v :halign "start")
+      (label :class "net-unit" :text u :valign "end" :halign "start"))))
+
+(defwidget totcol [title val cls]
+  (box :orientation "v" :space-evenly false :spacing 3 :hexpand true
+    (box :class "hline-seg")
+    (label :class cls :text val :halign "start")
+    (label :class "sub" :text title :halign "start")))
+
+(defwindow netmon
+  :monitor 0
+  :geometry (geometry :x "40px" :y "40px" :width "470px" :anchor "bottom right")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  (box :class "card compact" :orientation "v" :space-evenly false :spacing 14
+    (box :orientation "h" :space-evenly false :spacing 22
+      (speedcol :title "⮟ Download" :v {net.down.v} :u {net.down.u} :valcls "net-down-val")
+      (box :class "divider")
+      (speedcol :title "⮝ Upload" :v {net.up.v} :u {net.up.u} :valcls "net-up-val"))
+    (box :orientation "h" :space-evenly false :spacing 26
+      (totcol :title "Received · this session" :val {net.rx} :cls "mem-ram-val")
+      (totcol :title "Sent · this session" :val {net.tx} :cls "mem-swap-val"))))

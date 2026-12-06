@@ -52,6 +52,7 @@ hl.bind(mainMod .. " + 0", switch_to_workspace(10))
 hl.bind(mainMod .. " + N", hl.dsp.focus({ workspace = "empty" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("~/.config/eww/scripts/toggle-cards.sh"))
 
 -- Rotate the screen: SUPER + Right/Left/Down
 local function rotate_monitor(transform)
@@ -215,7 +216,6 @@ hl.env("XMODIFIERS", "@im=ibus")
 
 --exec-once = ibus-daemon -drx
 --exec-once = fcitx5 &
---exec-once = eww daemon
 
 hl.curve("overshot", { type = "bezier", points = { { 0, 0.61 }, { 0.22, 1.12 } } })
 hl.animation({
@@ -404,4 +404,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("ffplay ~/.bin/music/smb1_player_down.mp3 -autoexit -nodisp")
     -- hl.exec_cmd("hyprpm reload")
     hl.exec_cmd('ibus-ui-gtk3 --enable-wayland-im --exec-daemon --daemon-args "--xim --panel disable"')
+    hl.exec_cmd('ibus start')
+    hl.exec_cmd('eww open-many glassclock sysmon netmon')
 end)
