@@ -110,3 +110,11 @@ window { background-color: transparent; }
   margin-right: 29px;    /* shifts glyph left  (~14 px) */
   margin-bottom: 15px;   /* shifts glyph up    (~7 px)  */
 }
+.wm-glyph {
+  font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 80px;
+  color: #f2704f;
+  /* starts from the OS glyph's offsets; tweak if this logo sits off-centre */
+  margin-right: 14px;
+  margin-bottom: 15px;
+}

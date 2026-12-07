@@ -171,3 +171,27 @@
   :exclusive false
   :focusable false
   (box :class "ontop" (logocard)))
+
+(defpoll wmlogo :interval "10m" `~/.config/eww/scripts/wmlogo.sh`)
+
+(defwidget wmcard []
+  (box :class "card logo" :halign "center" :valign "center"
+    (label :class "wm-glyph" :text wmlogo :halign "center" :valign "center")))
+
+; the OS card is ~142px wide (140 + border), so x = 40 + 142 + 20px gap
+(defwindow wmlogo
+  :monitor 0
+  :geometry (geometry :x "202px" :y "40px" :anchor "top left")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  (wmcard))
+
+; same +40/+20 offset the overlay OS card has
+(defwindow wmlogo-top
+  :monitor 0
+  :geometry (geometry :x "242px" :y "60px" :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (box :class "ontop" (wmcard)))
