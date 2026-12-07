@@ -22,7 +22,7 @@ window { background-color: transparent; }
 .hline-seg { min-height: 1px; background-color: rgba(255, 255, 255, 0.12); margin-bottom: 8px; }
 .now-temp  { font-size: 26px; font-weight: 600; color: #ffffff; }
 .now-temp { font-size: 26px; font-weight: 600; color: #ffffff; }
-.sub      { font-size: 12px; color: rgba(255, 255, 255, 0.65); }
+.sub      { font-size: 11px; color: rgba(255, 255, 255, 0.65); }
 .slot-h   { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.6); }
 .slot-i   { font-size: 18px; }
 .slot-t   { font-size: 14px; font-weight: 600; color: #8b8fea; }
@@ -58,8 +58,8 @@ window { background-color: transparent; }
 .core-hot  trough progress { background-image: linear-gradient(to top, rgba(217, 72, 42, 0.45),   rgba(242, 112, 79, 0.85)); }
 
 /* RAM / swap */
-.mem-ram-val  { font-size: 26px; font-weight: 600; color: #8b8fea; }
-.mem-swap-val { font-size: 26px; font-weight: 600; color: #f2704f; }
+.mem-ram-val  { font-size: 18px; font-weight: 600; color: #8b8fea; }
+.mem-swap-val { font-size: 18px; font-weight: 600; color: #f2704f; }
 
 .mem-bar { margin-top: 8px; }
 .mem-bar trough {
@@ -81,9 +81,9 @@ window { background-color: transparent; }
 
 /* smaller CPU card */
 .compact { padding: 17px 22px; }
-.compact .bigval       { font-size: 26px; }
+.compact .bigval       { font-size: 18px; }
 .compact .mem-ram-val,
-.compact .mem-swap-val { font-size: 22px; }
+.compact .mem-swap-val { font-size: 18px; }
 
 .net-down-val { font-size: 26px; font-weight: 600; color: #8b8fea; }
 .net-up-val   { font-size: 26px; font-weight: 600; color: #f2704f; }

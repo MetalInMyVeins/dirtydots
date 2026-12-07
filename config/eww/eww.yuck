@@ -52,7 +52,7 @@
   :focusable false
   (box :class "ontop" (clockcard)))
 
-(deflisten sys :initial "{\"n\":0,\"avg\":0,\"cores\":[],\"ram\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0},\"swap\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0}}"
+(deflisten sys :initial "{\"n\":0,\"avg\":0,\"cores\":[],\"ram\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0},\"swap\":{\"used\":\"0\",\"total\":\"0\",\"pct\":0},\"top\":{\"cpu\":{\"name\":\"-\",\"pct\":0},\"mem\":{\"name\":\"-\",\"v\":\"0 MiB\"}}}"
   `~/.config/eww/scripts/sysmon.sh`)
 
 (defwidget memcol [name used total pct valcls barcls]
@@ -60,6 +60,11 @@
     (label :class valcls :text "${used} GiB" :halign "start")
     (label :class "sub" :text "${name} · of ${total} GiB · ${pct}%" :halign "start")
     (progress :class barcls :value pct :orientation "h")))
+
+(defwidget topcol [title name val valcls]
+  (box :orientation "v" :space-evenly false :spacing 3 :hexpand true
+    (label :class valcls :text val :halign "start")
+    (label :class "sub" :text "${title} · ${name}" :halign "start" :limit-width 28)))
 
 (defwidget syscard []
   (box :class "card compact" :orientation "v" :space-evenly false :spacing 14
@@ -80,7 +85,12 @@
       (memcol :name "RAM" :used {sys.ram.used} :total {sys.ram.total} :pct {sys.ram.pct}
               :valcls "mem-ram-val" :barcls "mem-bar mem-ram")
       (memcol :name "SWAP" :used {sys.swap.used} :total {sys.swap.total} :pct {sys.swap.pct}
-              :valcls "mem-swap-val" :barcls "mem-bar mem-swap"))))
+              :valcls "mem-swap-val" :barcls "mem-bar mem-swap"))
+    (box :orientation "h" :space-evenly false :spacing 26
+      (topcol :title "Top CPU" :name {sys.top.cpu.name} :val "${sys.top.cpu.pct}%"
+              :valcls "mem-swap-val")
+      (topcol :title "Top MEM" :name {sys.top.mem.name} :val {sys.top.mem.v}
+              :valcls "mem-ram-val"))))
 
 (defwindow sysmon
   :monitor 0
