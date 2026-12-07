@@ -1,12 +1,26 @@
+/* Neutralise whatever the active GTK theme paints on buttons
+   (gradients, shadows, dashed focus ring) so only the rules below show. */
+* {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  outline-style: none;
+}
+
 window {
   font-family: Ubuntu;
   font-size: 14pt;
   color: #cdd6f4;
   background-color: rgba(53, 132, 228, 0.1);
   background-image: image(url("./wlog.png"));
+  /* without these the image tiles / crops on any non-1366x768 screen */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
 button {
+  color: #cdd6f4;
   background-repeat: no-repeat;
   background-position: center;
   background-size: 25%;
@@ -14,14 +28,15 @@ button {
   border-radius: 15px;
   background-color: rgba(30, 30, 46, 0);
   margin: 5px;
-  transition: box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
 }
 
 button:hover {
   background-color: rgba(49, 50, 68, 0.1);
 }
 
-button:focus {
+button:focus,
+button:active {
   background-color: #cba6f7;
   color: #1e1e2e;
 }
@@ -29,38 +44,49 @@ button:focus {
 #lock {
   background-image: image(url("./lock.png"));
 }
-#lock:focus {
+#lock:focus,
+#lock:active {
   background-image: image(url("./lock-hover.png"));
 }
 
 #logout {
   background-image: image(url("./logout.png"));
 }
-#logout:focus {
+#logout:focus,
+#logout:active {
   background-image: image(url("./logout-hover.png"));
 }
 
 #suspend {
   background-image: image(url("./sleep.png"));
 }
-#suspend:focus {
+#suspend:focus,
+#suspend:active {
   background-image: image(url("./sleep-hover.png"));
 }
 
 #shutdown {
   background-image: image(url("./power.png"));
 }
-#shutdown:focus {
+#shutdown:focus,
+#shutdown:active {
   background-image: image(url("./power-hover.png"));
 }
 
 #reboot {
   background-image: image(url("./restart.png"));
 }
-#reboot:focus {
+#reboot:focus,
+#reboot:active {
   background-image: image(url("./restart-hover.png"));
 }
 
-#hibernate {
-  background-image: image(url("./tp.png"));
+/* Empty placeholder cell that fills the 3x2 grid. Stays invisible in every
+   state (no purple block when it gets hover/focus); tp.png is no longer needed. */
+#hibernate,
+#hibernate:hover,
+#hibernate:focus,
+#hibernate:active {
+  background-image: none;
+  background-color: transparent;
 }
