@@ -21,9 +21,9 @@ local ebookreader = "foliate"
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER+SHIFT + T", hl.dsp.exec_cmd("foot"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(filemanager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("DISPLAY=:0 " .. browser .. " --ozone-platform=x11"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser .. " --ozone-platform=x11"))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(pdfreader))
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("DISPLAY=:0 GDK_BACKEND=x11 " .. ebookreader))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("GDK_BACKEND=x11 " .. ebookreader))
 hl.bind("ALT + Tab", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("ALT+SHIFT + Tab", hl.dsp.focus({ workspace = "e-1" }))
 -- TODO: manual review on line 21 — no mapping for dispatcher "workspaceopt"
