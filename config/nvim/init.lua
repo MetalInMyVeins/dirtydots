@@ -1405,19 +1405,49 @@ local function clangd_cmd()
     }
 end
 
+
+
 vim.lsp.config('clangd', {
   cmd = clangd_cmd(),
 })
 vim.lsp.enable('clangd')
 
+vim.api.nvim_create_user_command("TidyFix", function(opts)
+  vim.cmd("silent write")
+  local cwd = vim.fn.getcwd()
+  local cmd = { "clang-tidy", "--quiet", "--fix", "--extra-arg=-Wno-error" }
+  if opts.args ~= "" then
+    table.insert(cmd, "--checks=-*," .. opts.args) -- optional: fix one check only
+  end
+  local f = io.open(cwd .. "/.clangd-db", "r")
+  if f then
+    local dir = f:read("*l")
+    f:close()
+    if dir and dir ~= "" then table.insert(cmd, "-p=" .. cwd .. "/" .. dir) end
+  end
+  table.insert(cmd, vim.api.nvim_buf_get_name(0))
+
+  vim.system(cmd, { text = true }, vim.schedule_wrap(function(res)
+    vim.cmd("edit") -- reload; also re-runs the lint
+    if res.code == 0 then
+      vim.notify("clang-tidy fixes applied")
+    else
+      vim.notify("clang-tidy failed:\n" .. (res.stderr or ""), vim.log.levels.ERROR)
+    end
+  end))
+end, { nargs = "?", desc = "Apply clang-tidy fixes to the current file" })
+
+
 
 vim.lsp.enable('r_language_server')
+
 
 
 vim.lsp.config('cmake', {
   cmd = { "cmake-language-server" },
 })
 vim.lsp.enable('cmake')
+
 
 
 vim.lsp.config('jdtls',
@@ -1434,7 +1464,9 @@ vim.lsp.config('jdtls',
 vim.lsp.enable('jdtls')
 
 
+
 vim.lsp.enable('bashls')
+
 
 
 -- texlab: LaTeX language server (needs the `texlab` binary on PATH).
@@ -1445,6 +1477,7 @@ vim.lsp.enable('bashls')
 vim.lsp.enable('texlab')
 
 
+
 vim.lsp.config('fish_lsp',
 {
   cmd = { "fish-lsp", "start" },
@@ -1453,6 +1486,7 @@ vim.lsp.config('fish_lsp',
   root_markers = { ".git" },
 })
 vim.lsp.enable('fish_lsp')
+
 
 
 vim.lsp.config('rust_analyzer', {
