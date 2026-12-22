@@ -1,0 +1,9 @@
+# /dev/nvme0n1p2
+UUID=6b99aeaf-e46b-4dfb-b425-74f134f36f68	/         	ext4      	rw,relatime	0 1
+
+/dev/nvme0n1p5  /home  ext4  defaults,noatime  0  2
+/dev/nvme0n1p4  /home/metal888/devel  ext4  defaults,noatime  0  2
+/dev/nvme0n1p3  /home/metal888/Media  ext4  defaults,noatime  0  2
+/dev/nvme0n1p7  /home/metal888/Media/secret  ext4  defaults,noatime  0  2
+
+/dev/sda4  /home/metal888/HDD/Media  ext4  defaults,noatime,nofail  0  2
